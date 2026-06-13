@@ -163,11 +163,7 @@ class Order::CreateService
           browser_guid: params[:browser_guid]
         )
       end
-
-      # For some users, the product page reloads without the query string after loading the page. We are yet to identify why this happens.
-      # Meanwhile, we can set the url_parameters from referrer when it's missing in the request.
-      # Related GH issue: https://github.com/gumroad/web/issues/18190
-      # TODO (ershad): Remove parsing url_parameters from referrer after fixing the root issue.
+      
       if purchase_params[:url_parameters].blank? || purchase_params[:url_parameters] == "{}"
         purchase_params[:url_parameters] = parse_url_parameters_from_referrer(product)
       end
